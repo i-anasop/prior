@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Prior: Explainable Student Outcome Estimator"
+type: software
+authors:
+  - family-names: Anas
+    given-names: "M."
+  - family-names: Shah
+    given-names: Ismail
+  - family-names: Rehan
+    given-names: "M."
+  - family-names: Raza
+    given-names: Inshal
+repository-code: "https://github.com/i-anasop/prior"
+url: "https://i-anasop.github.io/prior/"
+license: MIT
+date-released: "2026-12-18"
