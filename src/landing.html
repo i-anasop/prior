@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prior | Know the odds. See the reasons.</title>
+<meta name="description" content="Prior estimates whether a student is likely to drop out, stay enrolled or graduate, and shows exactly why. Explainable Bayesian prediction in your browser.">
+<meta name="theme-color" content="#021a0d">
+<meta property="og:title" content="Prior: know the odds, see the reasons">
+<meta property="og:description" content="Explainable student outcome estimates built on Bayesian models.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#021a0d;--g:#09CD65;--g2:#02A84B;--ink:#EAFBF1;--mut:#9CC7AE;--hf:Outfit,Inter,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--hf);letter-spacing:-.02em;line-height:1.08}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,56px);background:linear-gradient(#021a0dd9,transparent);backdrop-filter:blur(10px);animation:fade 1.2s .2s both}
+.brand{display:flex;gap:10px;align-items:center;font:600 22px var(--hf);color:#fff;text-decoration:none}.brand img{width:34px;height:34px;border-radius:9px}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:15px 28px;border-radius:999px;font-weight:600;text-decoration:none;transition:all .3s var(--ease);font-size:16px}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.btn.p{background:linear-gradient(135deg,#2BE67D,#02A84B);color:#02210f;box-shadow:0 12px 40px #09cd6540}.btn.p:hover{transform:translateY(-3px);box-shadow:0 0 0 8px #09cd6522,0 18px 56px #09cd6566}.btn.p:hover svg{transform:translateX(4px)}
+.btn.g{border:1.5px solid #ffffff30;color:#fff}.btn.g:hover{background:#ffffff14}.btn.s{padding:10px 20px;font-size:15px}
+section{position:relative;z-index:2}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:30px;padding:110px clamp(20px,6vw,90px) 70px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border:1px solid #ffffff22;border-radius:999px;font-size:13px;color:var(--mut);letter-spacing:.04em;background:#ffffff0a;animation:up 1s .3s both}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g)}
+.hero h1{font-size:clamp(40px,5.7vw,86px);margin:22px 0;font-weight:700}
+.hero h1 span{display:block;animation:up 1.1s both}.hero h1 span:nth-child(1){animation-delay:.45s}.hero h1 span:nth-child(2){animation-delay:.7s;background:linear-gradient(100deg,#9AF3C1,#09CD65 45%,#F59E0B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,1.5vw,21px);color:var(--mut);max-width:34em;animation:up 1s 1s both}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;animation:up 1s 1.2s both}
+.mini{display:flex;gap:26px;margin-top:40px;color:var(--mut);font-size:14px;flex-wrap:wrap;animation:up 1s 1.4s both}.mini b{display:block;color:#fff;font:600 22px var(--hf)}
+@keyframes up{from{opacity:0;transform:translateY(34px);filter:blur(10px)}}@keyframes fade{from{opacity:0}}
+.stage{perspective:1500px;position:relative;height:min(560px,52vw);animation:fly 1.8s .6s var(--ease) both}
+@keyframes fly{from{opacity:0;transform:translate3d(120px,60px,-300px) rotateY(40deg)}}
+.dev{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,-17deg)) rotateX(var(--rx,7deg));transition:transform .25s ease-out}
+.bob{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-16px)}}
+.win{position:absolute;left:0;top:7%;width:94%;border-radius:20px;overflow:hidden;box-shadow:0 60px 120px #000b,0 0 0 1px #ffffff2a,0 0 80px #09cd6526}
+.win img,.ph img{display:block;width:100%}
+.ph{position:absolute;right:-2%;bottom:-3%;width:27%;border-radius:28px;overflow:hidden;transform:translateZ(110px);box-shadow:0 40px 80px #000c,0 0 0 3px #0b2a18,0 0 0 4px #ffffff30}
+.glass{background:#ffffff0c;border:1px solid #ffffff1f;border-radius:26px;backdrop-filter:blur(18px)}
+.sec{padding:120px clamp(20px,6vw,90px)}.sec .hd{text-align:center;max-width:760px;margin:0 auto 64px}.sec .hd h2{font-size:clamp(34px,5vw,64px);font-weight:700}.sec .hd p{color:var(--mut);margin-top:16px;font-size:19px}
+.tag{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-bottom:14px;display:block}
+.rv{opacity:0;transform:translateY(46px) scale(.97);transition:all 1s var(--ease)}.rv.in{opacity:1;transform:none}.rv:nth-child(2){transition-delay:.12s}.rv:nth-child(3){transition-delay:.24s}.rv:nth-child(4){transition-delay:.36s}
+.cards,.steps,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1180px;margin:0 auto;perspective:1200px}
+.card{padding:32px;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s}.card:hover{border-color:var(--c)}
+.card .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);margin-bottom:22px;transform:translateZ(40px)}.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:28px}.card .pc{font:700 54px var(--hf);color:var(--c);margin:10px 0 6px;transform:translateZ(30px)}.card p{color:var(--mut);font-size:15.5px}
+.bar{height:7px;border-radius:4px;background:#ffffff14;margin:16px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:4px;transition:width 1.8s .3s var(--ease);box-shadow:0 0 18px var(--c)}.in .bar i{width:var(--w)}
+.step{padding:34px}.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2BE67D,#02A84B);color:#02210f;font:700 20px var(--hf);margin-bottom:20px;box-shadow:0 0 30px #09cd6577}.step h3{font-size:25px;margin-bottom:10px}.step p{color:var(--mut)}
+.scene{height:260vh;position:relative;z-index:2}.stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;padding:0 clamp(20px,6vw,90px)}
+.stick h2{font-size:clamp(34px,4.6vw,60px);margin-bottom:34px}.li{display:flex;gap:16px;padding:18px 0;border-top:1px solid #ffffff1a;opacity:.32;transition:all .6s var(--ease)}.li.on{opacity:1;transform:translateX(10px)}.li b{font:600 14px var(--hf);color:var(--g);padding-top:3px}.li h3{font-size:22px;margin-bottom:4px}.li p{color:var(--mut);font-size:15.5px}
+.view3{perspective:1600px}.view3 .win2{border-radius:20px;overflow:hidden;transform:rotateY(calc(28deg - var(--p,0)*46deg)) rotateX(calc(10deg - var(--p,0)*10deg)) translateZ(calc(var(--p,0)*60px));box-shadow:0 70px 140px #000c,0 0 0 1px #ffffff2a,0 0 100px #09cd6522;transition:transform .12s linear}.win2 img{display:block;width:100%}
+.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:34px 20px;text-align:center}.stat b{display:block;font:700 clamp(40px,5vw,64px) var(--hf);background:linear-gradient(#fff,#9AF3C1);-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{color:var(--mut);font-size:15px}
+.final{text-align:center;padding:150px 20px 120px}.final h2{font-size:clamp(40px,7vw,96px);font-weight:700;margin-bottom:34px}.final p{color:var(--mut);margin-bottom:38px;font-size:19px}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px clamp(20px,6vw,90px);border-top:1px solid #ffffff14;color:var(--mut);font-size:14px;background:#021a0dcc}footer a{color:var(--ink);text-decoration:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:100px;text-align:left}.stage{height:78vw;margin-top:10px}.cards,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stick{grid-template-columns:1fr;gap:20px;align-content:center}.scene{height:230vh}.stick h2{margin-bottom:16px}.li{padding:12px 0}.li p{display:none}.sec{padding:80px 20px}.top .btn.g{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="top"><a class="brand" href="#"><img src="assets/logo.png" alt="">Prior</a><a class="btn p s" href="app/">Open app <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow"><i></i>Explainable student outcome estimates</span>
+    <h1><span>Know the odds.</span><span>See the reasons.</span></h1>
+    <p class="lead">Answer a few questions. Prior returns the chance of Dropout, Enrolled or Graduate, and shows exactly which answers moved the estimate. No black box, no server.</p>
+    <div class="cta"><a class="btn p" href="app/">Try Prior <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn g" href="#how">See how it works</a></div>
+    <div class="mini"><div><b>85%</b>dropout detection</div><div><b>4,424</b>real students</div><div><b>100%</b>in your browser</div></div>
+  </div>
+  <div class="stage" id="stage"><div class="dev" id="dev"><div class="bob">
+    <div class="win"><img src="assets/estimate.jpg" alt="Prior estimate screen"></div>
+    <div class="ph"><img src="assets/mobile.jpg" alt="Prior on a phone"></div>
+  </div></div></div>
+</section>
+
+<section class="sec" id="outcomes">
+  <div class="hd rv"><span class="tag">The answer</span><h2>Three outcomes. One honest estimate.</h2><p>Every result shows the full picture, not just a label, so you know how confident the model really is.</p></div>
+  <div class="cards">
+    <div class="card glass rv" data-tilt style="--c:#F43F5E;--w:4%"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></div><h3>Dropout</h3><div class="pc">4%</div><div class="bar"><i></i></div><p>Early warning, so support can start while it still matters.</p></div>
+    <div class="card glass rv" data-tilt style="--c:#F59E0B;--w:27%"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>Enrolled</h3><div class="pc">27%</div><div class="bar"><i></i></div><p>Still on the path, and the hardest group for any model to call.</p></div>
+    <div class="card glass rv" data-tilt style="--c:#09CD65;--w:69%"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></div><h3>Graduate</h3><div class="pc">69%</div><div class="bar"><i></i></div><p>On track to finish, with the evidence that says why.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="hd rv"><span class="tag">How it works</span><h2>Simple math you can follow.</h2><p>Prior is a Bayesian model. Every number comes from a table of counts that anyone can read and check.</p></div>
+  <div class="steps">
+    <div class="step glass rv"><b>1</b><h3>Answer</h3><p>Eleven short questions, one at a time. Skip anything you do not know.</p></div>
+    <div class="step glass rv"><b>2</b><h3>Update</h3><p>Each answer multiplies a base rate by how common that answer is for each outcome.</p></div>
+    <div class="step glass rv"><b>3</b><h3>Explain</h3><p>See which answers pushed the estimate, and the exact calculation behind it.</p></div>
+  </div>
+</section>
+
+<div class="scene" id="scene"><div class="stick">
+  <div><span class="tag">Explainable by design</span><h2>Every answer leaves a trace.</h2>
+    <div class="li" data-i="0"><b>01</b><div><h3>Evidence, ranked</h3><p>Bars show which answers supported or weakened each outcome.</p></div></div>
+    <div class="li" data-i="1"><b>02</b><div><h3>Your answers, recapped</h3><p>Everything the estimate used, in one place.</p></div></div>
+    <div class="li" data-i="2"><b>03</b><div><h3>The math, in full</h3><p>The prior, each likelihood and the final posterior.</p></div></div>
+  </div>
+  <div class="view3"><div class="win2" id="win2"><img src="assets/why.jpg" alt="Why view with the evidence behind an estimate"></div></div>
+</div></div>
+
+<section class="sec"><div class="hd rv"><span class="tag">By the numbers</span><h2>Built on real data.</h2></div>
+  <div class="stats">
+    <div class="stat glass rv"><b data-n="85" data-s="%">0</b><span>dropout detection accuracy</span></div>
+    <div class="stat glass rv"><b data-n="4424">0</b><span>students in the dataset</span></div>
+    <div class="stat glass rv"><b data-n="0.9" data-d="1">0</b><span>ROC AUC for spotting dropouts</span></div>
+    <div class="stat glass rv"><b data-n="0">0</b><span>servers needed</span></div>
+  </div>
+</section>
+
+<section class="final"><h2 class="rv">Meet your estimate.</h2><p class="rv">Two minutes, eleven questions, and a result you can explain.</p><a class="btn p rv" href="app/">Open Prior <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></section>
+<footer><span>Prior. Decision support, not a verdict.</span><span><a href="https://github.com/i-anasop/prior" target="_blank" rel="noopener">View source on GitHub</a></span></footer>
+
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* 3D network */
+const cv=$("#bg"),cx=cv.getContext("2d"),DPR=Math.min(devicePixelRatio||1,2);let W,H,mx=0,my=0,sy=0,t=0;
+const N=["Tuition","Scholarship","Debtor","Displaced","Gender","Age","Sem 1 approval","Sem 1 grade","Sem 2 approval","Sem 2 grade"];
+const P=N.map((n,i)=>{const k=i+.5,a=Math.acos(1-2*k/N.length),b=Math.PI*(1+Math.sqrt(5))*k;return{n,x:Math.cos(b)*Math.sin(a),y:Math.cos(a),z:Math.sin(b)*Math.sin(a)}});
+const L=[[6,8],[7,9],[6,7],[8,9]],S=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),z:Math.random()*.9+.1}));
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+function pr(p,ay,ax,R,X,Y){let x=p.x*Math.cos(ay)+p.z*Math.sin(ay),z=-p.x*Math.sin(ay)+p.z*Math.cos(ay),y=p.y*Math.cos(ax)-z*Math.sin(ax);z=p.y*Math.sin(ax)+z*Math.cos(ax);const f=3/(3+z);return{x:X+x*R*f,y:Y+y*R*f,z,f}}
+function glow(x,y,r,c,a){const g=cx.createRadialGradient(x,y,0,x,y,r*4);g.addColorStop(0,c);g.addColorStop(.25,c.replace(/[\d.]+\)$/,a+")"));g.addColorStop(1,"rgba(9,205,101,0)");cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*4,0,7);cx.fill()}
+function draw(){if(!RM)t+=.0045;const k=Math.min(1,sy/(H*.9)),wide=W>900,al=Math.max(.14,1-k*.85)*(wide?1:.55),R=Math.min(W,H)*(wide?.42:.36);
+  cx.clearRect(0,0,W,H);const bgg=cx.createRadialGradient(W*.7,H*.35,0,W*.7,H*.35,W*.85);bgg.addColorStop(0,"#0c6a37aa");bgg.addColorStop(.5,"#04321a66");bgg.addColorStop(1,"#021a0d00");cx.fillStyle=bgg;cx.fillRect(0,0,W,H);
+  S.forEach(s=>{const x=(s.x*W+mx*30*s.z+t*s.z*180)%W,y=(s.y*H-sy*.08*s.z+H*4)%H;cx.fillStyle=`rgba(190,255,220,${.12+.5*s.z*al})`;cx.fillRect(x,y,s.z*2,s.z*2)});
+  const X=wide?W*(.69-.19*k):W*.5,Y=wide?H*(.5-.08*k):H*(.28+.12*k),ay=t+mx*.7,ax=.28+my*.35,c=pr({x:0,y:0,z:0},ay,ax,R,X,Y),q=P.map(p=>pr(p,ay,ax,R,X,Y));
+  cx.lineWidth=1.2;q.forEach(p=>{cx.strokeStyle=`rgba(9,205,101,${(.1+.3*p.f/1.5)*al})`;cx.beginPath();cx.moveTo(c.x,c.y);cx.lineTo(p.x,p.y);cx.stroke()});
+  cx.lineWidth=2;L.forEach(([a,b])=>{cx.strokeStyle=`rgba(245,158,11,${.6*al})`;cx.beginPath();cx.moveTo(q[a].x,q[a].y);cx.lineTo(q[b].x,q[b].y);cx.stroke()});
+  [...q.map((p,i)=>({...p,n:N[i]})),{...c,n:"Outcome",hub:1}].sort((a,b)=>b.z-a.z).forEach(p=>{const r=(p.hub?13:5.5)*p.f;glow(p.x,p.y,r,p.hub?"rgba(43,230,125,.95)":"rgba(154,243,193,.9)",.18*al);cx.fillStyle=p.hub?`rgba(220,255,235,${al})`:`rgba(200,255,225,${(.4+.5*p.f/1.5)*al})`;cx.beginPath();cx.arc(p.x,p.y,r,0,7);cx.fill();
+    if(wide&&(p.hub||p.z<-.15)){cx.font=`${p.hub?600:500} ${p.hub?15:12}px Inter,sans-serif`;cx.fillStyle=`rgba(234,251,241,${(p.hub?.95:.7)*al})`;cx.textAlign="center";cx.fillText(p.n,p.x,p.y-r-9)}});
+  requestAnimationFrame(draw)}
+addEventListener("resize",size);addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const d=$("#dev");if(d&&scrollY<innerHeight){d.style.setProperty("--ry",-17+mx*14+"deg");d.style.setProperty("--rx",7-my*10+"deg")}});
+size();draw();
+/* scroll scene */
+const sc=$("#scene"),w2=$("#win2"),li=[...document.querySelectorAll(".li")];
+function onScroll(){sy=scrollY;const r=sc.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));w2.style.setProperty("--p",p);li.forEach((e,i)=>e.classList.toggle("on",p>=i/3-.02&&p<(i+1)/3+(i===2?1:0)))}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* reveal + counters + tilt */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");const n=e.target.querySelector("[data-n]");if(n)count(n);io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+function count(el){const to=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||"",t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);el.textContent=(to*e).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})+s;if(k<1)requestAnimationFrame(f)})(t0)}
+document.querySelectorAll("[data-tilt]").forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});c.addEventListener("pointerleave",()=>c.style.transform="")});
+</script>
+</body>
+</html>
