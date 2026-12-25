@@ -100,18 +100,31 @@ footer{background:#fff;border-top:1px solid var(--line);padding:60px clamp(20px,
 
 <script>
 const $=s=>document.querySelector(s),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-/* dot-matrix background: vertical ticks forming soft map-like regions, with a travelling shimmer and cursor ripple */
-const cv=$("#bg"),cx=cv.getContext("2d"),DPR=Math.min(devicePixelRatio||1,2);let W,H,cells=[],t=0,mx=-999,my=-999,sy=0;
+/* dot-matrix whales: silhouettes are rasterised onto the tick grid each frame, with a fading wake */
+const cv=$("#bg"),cx=cv.getContext("2d"),DPR=Math.min(devicePixelRatio||1,2),mk=document.createElement("canvas"),mc=mk.getContext("2d",{willReadFrequently:true});
+let W,H,cw,ch,cols,rows,amb,heat,mx=-999,my=-999,sy=0;
+const WH=[{L:.6,y:.72,v:26,o:.1,d:1,ph:0,a:1},{L:.21,y:.87,v:26,o:.0,d:1,ph:1.7,a:.85},{L:.3,y:.2,v:19,o:.45,d:-1,ph:3.1,a:.75}];
 function noise(x,y){return Math.sin(x*1.7+Math.sin(y*1.3)*1.6)+Math.sin(y*2.1+Math.cos(x*1.1)*1.4)+.8*Math.sin((x+y)*.9)+Math.sin(Math.hypot(x-3.2,y+1.6)*1.5)}
-function build(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);cells=[];const cw=W<700?9:11,ch=W<700?13:15,cols=Math.ceil(W/cw),rows=Math.ceil(H/ch);
-  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const v=noise(i/cols*7.2+1.3,j/rows*4.6+.4),m=Math.max(0,Math.min(1,(v-.55)/1.2)),sc=Math.random()<.035?.35:0,a=Math.max(m,sc);if(a>.05)cells.push({x:i*cw+cw/2,y:j*ch,h:3+a*8,a,p:Math.random()*6.28})}}
-function draw(){if(!RM)t+=.012;cx.clearRect(0,0,W,H);const fade=Math.max(.18,1-sy/(H*1.1)),wave=((t*90)%(W+500))-250;
-  for(const c of cells){const cd=Math.hypot(c.x-W/2,c.y-H*.5)/(W*.5),mid=.55+.45*Math.min(1,cd*1.4);
-    let a=c.a*(.5+.5*Math.sin(t*1.3+c.x*.012+c.y*.01+c.p*.3))*mid;const dw=c.x-wave;a+=.5*c.a*Math.exp(-dw*dw/(2*110*110));
-    const dm=Math.hypot(c.x-mx,c.y-my);if(dm<150)a+=(1-dm/150)*.65;
-    cx.fillStyle=`rgba(6,70,38,${Math.min(.9,a*.34)*fade})`;cx.fillRect(c.x-1,c.y,2,c.h)}
+function build(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);cw=8;ch=11;cols=Math.ceil(W/cw);rows=Math.ceil(H/ch);mk.width=cols;mk.height=rows;heat=new Float32Array(cols*rows);amb=new Float32Array(cols*rows);
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const m=Math.max(0,Math.min(1,(noise(i/cols*7.2+1.3,j/rows*4.6+.4)-.75)/1.2));amb[j*cols+i]=Math.max(m*.22,Math.random()<.02?.1:0)}}
+function whale(w,ts){const L=Math.min(W*.9,w.L*W*(W<700?1.8:1)),span=W+L*1.3,pos=(ts*w.v*(W<700?.7:1)+w.o*span)%span,hx=w.d>0?pos-L*.15:W-pos+L*.15,hy=H*w.y+Math.sin(ts*.6+w.ph)*H*.012;
+  mc.save();mc.scale(1/cw,1/ch);mc.translate(hx,hy);mc.scale(w.d,1);
+  const N=36,top=[],bot=[],sp=u=>({x:-u*L,y:.075*L*Math.pow(u,1.7)*Math.sin(6*u-ts*2.1+w.ph)});let tail;
+  for(let k=0;k<=N;k++){const u=k/N,p=sp(u),q=sp(Math.min(1,u+.01)),r=sp(Math.max(0,u-.01));let tx=q.x-r.x,ty=q.y-r.y;const l=Math.hypot(tx,ty);tx/=l;ty/=l;const nx=-ty,ny=tx,T=.115*L*Math.pow(Math.sin(Math.PI*Math.min(1,u*.92+.08)),.7);
+    top.push([p.x+nx*T,p.y+ny*T]);bot.push([p.x-nx*T*.9,p.y-ny*T*.9]);if(k===N)tail={p,tx,ty,nx,ny}}
+  const {p,tx,ty,nx,ny}=tail,F=.17*L,at=(a,b)=>[p.x+tx*a*L+nx*b*L,p.y+ty*a*L+ny*b*L];
+  mc.beginPath();mc.moveTo(...bot[0]);mc.quadraticCurveTo(.075*L,(top[0][1]+bot[0][1])/2,...top[0]);top.forEach(q=>mc.lineTo(...q));
+  [at(0,.035),at(.12,.17),at(.05,0),at(.12,-.17),at(0,-.035)].forEach(q=>mc.lineTo(...q));
+  for(let k=N;k>=0;k--)mc.lineTo(...bot[k]);mc.closePath();mc.fill();
+  const b=sp(.34);mc.beginPath();mc.moveTo(b.x+.03*L,b.y+.07*L);mc.lineTo(b.x-.07*L,b.y+.2*L);mc.lineTo(b.x-.06*L,b.y+.08*L);mc.closePath();mc.fill();mc.restore()}
+function draw(now){const ts=RM?40:now/1000,fade=Math.max(.2,1-sy/(H*1.1));mc.setTransform(1,0,0,1,0,0);mc.clearRect(0,0,cols,rows);mc.fillStyle="#fff";
+  WH.forEach(w=>{mc.globalAlpha=w.a;whale(w,ts)});mc.globalAlpha=1;const d=mc.getImageData(0,0,cols,rows).data;cx.clearRect(0,0,W,H);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i,m=d[k*4+3]/255;heat[k]=Math.max(heat[k]*.88,m);const x=i*cw+cw/2,y=j*ch,dm=Math.hypot(x-mx,y-my);
+    let v=Math.max(amb[k]*(.6+.4*Math.sin(ts*.7+i*.12+j*.08)),m,heat[k]*.3);if(dm<110)v+=(1-dm/110)*.35;if(v<.03)continue;
+    const c=Math.exp(-(Math.pow(x-W/2,2)/(2*Math.pow(W*.26,2))+Math.pow(y-H*.5,2)/(2*Math.pow(H*.2,2))));
+    cx.fillStyle=`rgba(6,70,38,${Math.min(.8,.05+v*.5)*fade*(1-.55*c)})`;cx.fillRect(x-.75,y,1.6,2.5+Math.min(1,v)*7.5)}
   requestAnimationFrame(draw)}
-addEventListener("resize",build);addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});addEventListener("scroll",()=>{sy=scrollY},{passive:true});build();draw();
+addEventListener("resize",build);addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});addEventListener("scroll",()=>{sy=scrollY},{passive:true});build();requestAnimationFrame(draw);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 </script>
 </body>
