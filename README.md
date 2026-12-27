@@ -16,6 +16,8 @@ Answer a few questions. Get the probability of Dropout, Enrolled or Graduate, an
 
 </div>
 
+**Contents:** [Overview](#overview) · [The site](#the-site) · [The app](#the-app) · [How it works](#how-it-works) · [Results](#results) · [Dataset mapping](#from-your-answers-to-the-dataset) · [Repository](#repository-structure) · [Run it yourself](#run-it-yourself) · [FAQ](#faq) · [Data and credits](#data-and-credits) · [Limitations](#limitations-and-responsible-use)
+
 ## Overview
 
 Institutions need to spot students who may drop out early, and they need to understand why. A black box score is hard to trust and harder to act on. Prior is a probabilistic, explainable alternative: a Bayesian classifier whose every number comes from a table of counts that anyone can read.
@@ -26,6 +28,12 @@ The project has two parts:
 - **A web app** that runs the trained model in the browser as a short conversation, then explains the result in plain terms.
 
 It started as a university course project on Bayesian methods in machine learning.
+
+## Quick start
+
+1. **Try it now:** open the [live app](https://i-anasop.github.io/prior/app/).
+2. **Run it locally:** `python -m http.server 8000 --directory web`, then visit `localhost:8000`.
+3. **Reproduce the results:** open the [notebook in Colab](https://colab.research.google.com/github/i-anasop/prior/blob/main/notebooks/bayesian_analysis.ipynb) and choose Run all.
 
 ## The site
 
