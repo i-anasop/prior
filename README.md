@@ -189,6 +189,28 @@ Running the notebook writes `prior_model.json`. Copy it to `model/` and run the 
 
 **Deployment.** Every push to `main` that touches `web/` is published to GitHub Pages by the workflow in `.github/workflows/pages.yml`. There is no server to maintain.
 
+## FAQ
+
+<details><summary><b>Does Prior store my answers?</b></summary>
+
+No. There is no server and no account. The model runs in your browser and nothing leaves it.
+</details>
+
+<details><summary><b>Why is three-class accuracy only in the low 70s?</b></summary>
+
+Enrolled students overlap with both other groups, and even Logistic Regression on all 34 columns reaches 77%. Spotting dropouts versus everyone else is 85% accurate. See [Results](#results).
+</details>
+
+<details><summary><b>Can I use it for my own university?</b></summary>
+
+Treat it as a demonstration. The model learned from one Portuguese institution, so retrain it on local data and use an official grade conversion before any real use.
+</details>
+
+<details><summary><b>How do I update the model?</b></summary>
+
+Run the notebook, copy `prior_model.json` to `model/`, then run `python scripts/build_site.py`. Pushing to `main` redeploys the site.
+</details>
+
 ## Data and credits
 
 The dataset is *Predict Students' Dropout and Academic Success* (4,424 students, 3 outcomes), released under CC BY 4.0. See [data/README.md](data/README.md) for details.
