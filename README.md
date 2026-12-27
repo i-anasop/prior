@@ -27,6 +27,12 @@ The project has two parts:
 
 It started as a university course project on Bayesian methods in machine learning.
 
+## The site
+
+The home page introduces Prior and links straight into the app. A minimal hero sits over an animated dot-matrix background of drifting whales.
+
+<div align="center"><img src="docs/images/landing.png" alt="Prior landing page" width="860"></div>
+
 ## The app
 
 | | |
