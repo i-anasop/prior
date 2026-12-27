@@ -10,7 +10,7 @@ Answer a few questions. Get the probability of Dropout, Enrolled or Graduate, an
 
 [**Live site**](https://i-anasop.github.io/prior/) &nbsp;|&nbsp; [**Open the app**](https://i-anasop.github.io/prior/app/) &nbsp;|&nbsp; [**Notebook**](notebooks/bayesian_analysis.ipynb) &nbsp;|&nbsp; [Open in Colab](https://colab.research.google.com/github/i-anasop/prior/blob/main/notebooks/bayesian_analysis.ipynb)
 
-![License](https://img.shields.io/badge/license-MIT-02A84B) ![Model](https://img.shields.io/badge/model-semi--naive%20Bayes-046B34) ![Backend](https://img.shields.io/badge/backend-none-09CD65) ![Data](https://img.shields.io/badge/data-4%2C424%20students-4F46E5)
+[![Deploy](https://github.com/i-anasop/prior/actions/workflows/pages.yml/badge.svg)](https://github.com/i-anasop/prior/actions) ![Release](https://img.shields.io/github/v/release/i-anasop/prior?color=02A84B) ![Last commit](https://img.shields.io/github/last-commit/i-anasop/prior?color=4F46E5) ![License](https://img.shields.io/badge/license-MIT-02A84B) ![Model](https://img.shields.io/badge/model-semi--naive%20Bayes-046B34) ![Backend](https://img.shields.io/badge/backend-none-09CD65) ![Data](https://img.shields.io/badge/data-4%2C424%20students-4F46E5)
 
 <img src="docs/images/estimate.png" alt="Prior estimate screen" width="860">
 
