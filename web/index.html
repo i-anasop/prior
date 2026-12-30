@@ -56,10 +56,13 @@ footer{background:#fff;border-top:1px solid var(--line);padding:60px clamp(20px,
 .fbar{max-width:1180px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:14px}
 @media(max-width:860px){.nav{height:58px;padding-left:16px}.brand{font-size:19px}.lnk span{display:none}.lnk{padding:10px}.nb{height:42px;padding:0 16px;font-size:15px}.cta{height:68px;font-size:19px;margin-top:36px}.ft{grid-template-columns:1fr;gap:34px;padding-bottom:70px}.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}.frame .ph{display:none}.pv{padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.skip{position:absolute;left:-999px;top:12px;z-index:60;background:#fff;color:var(--nav);padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px #08140d33}.skip:focus{left:14px}
+:focus-visible{outline:3px solid #02A84B;outline-offset:3px;border-radius:8px}
 </style>
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="bg" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -73,7 +76,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:60px clamp(20px,
 <header class="nav"><a class="brand" href="#"><img src="assets/logo.png" alt="">Prior</a>
   <div class="nr"><a class="lnk" href="https://github.com/i-anasop/prior" target="_blank" rel="noopener" aria-label="GitHub repository"><svg class="i"><use href="#gh"/></svg><span>GitHub</span></a><a class="nb" href="app/">Open app <svg class="i"><use href="#arr"/></svg></a></div></header>
 
-<section class="hero">
+<section class="hero" id="main">
   <div class="eye">Explainable student outcome estimates</div>
   <h1><span class="ln">Know the <span class="tile"><img src="assets/logo.png" alt=""></span> odds.</span><span class="ln">See the reasons.</span></h1>
   <p class="sub">Prior estimates whether a student is likely to drop out, stay enrolled or graduate.<br>Answer a few questions and see exactly which answers moved the result.</p>
