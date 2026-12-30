@@ -157,6 +157,7 @@ prior/
 │   ├── dataset.csv               Source dataset
 │   └── README.md                 Source, license and citation
 ├── docs/
+│   ├── architecture.md           Pipeline diagram and design decisions
 │   └── images/                   Screenshots
 ├── assets/                       Logo files
 ├── tests/                        Model, dataset, build and escaping checks
