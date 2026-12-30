@@ -228,6 +228,10 @@ Built with Python, scikit-learn, pgmpy, and plain HTML, CSS and JavaScript. Icon
 - Binning loses detail, and the CGPA conversion is an assumption.
 - Prior supports decisions, it does not make them. Use it to offer help such as tutoring or financial advice, never to penalise a student, and check results across groups before any real use.
 
+## Contributing
+
+Ideas and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the build workflow and style notes.
+
 ## License
 
 Code is released under the [MIT License](LICENSE). The dataset keeps its original CC BY 4.0 license.
