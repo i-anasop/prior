@@ -159,7 +159,8 @@ prior/
 ├── docs/
 │   └── images/                   Screenshots
 ├── assets/                       Logo files
-├── .github/workflows/pages.yml   Deploys web/ to GitHub Pages
+├── tests/                        Model, dataset, build and escaping checks
+├── .github/workflows/            Pages deployment and CI
 ├── requirements.txt
 └── LICENSE
 ```
