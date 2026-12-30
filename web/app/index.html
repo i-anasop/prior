@@ -183,7 +183,7 @@ const Q=[
 {f:"Sem2_Approval",c:"Studies",q:()=>"What about your second semester? How much did you pass?",o:AP},
 {f:"Sem2_Grade",c:"Studies",k:"cgpa",q:()=>"Last one. What was your CGPA in semester 2?",h:"Slide to your CGPA out of 4.0"}];
 let A=[],busy=false,fin=false,locked=false,mt="ev";
-const N=()=>A[0]?.v||"friend",ev=()=>Object.fromEntries(A.filter(a=>a.v&&a.f!=="_n").map(a=>[a.f,a.v])),nAns=()=>A.filter(a=>a.v&&a.f!=="_n").length;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),N=()=>A[0]?.v||"friend",ev=()=>Object.fromEntries(A.filter(a=>a.v&&a.f!=="_n").map(a=>[a.f,a.v])),nAns=()=>A.filter(a=>a.v&&a.f!=="_n").length;
 const av=`<img class="av" src="${$("logo").src}" alt="">`,say=(h,x="")=>`<div class="msg">${av}<div class="t">${h}${x?`<small>${x}</small>`:""}</div></div>`;
 const dots=`<div class="msg">${av}<div class="dots"><i></i><i></i><i></i></div></div>`;
 function ctrl(q){const c=CH[q.c],sv=`style="--cc:${c[0]};--cs:${c[1]};--cd:${c[2]}"`,skip=`<button class="opt skip" data-a="" data-l="Skipped">${ic("skip")}<span>Not sure, skip</span></button>`;
@@ -193,14 +193,14 @@ function ctrl(q){const c=CH[q.c],sv=`style="--cc:${c[0]};--cs:${c[1]};--cd:${c[2
 function prog(){const n=A.length,done=fin||n>=Q.length,q=Q[Math.min(n,Q.length-1)],c=CH[done?"Studies":q.c];
   $("prog").innerHTML=`<div class="pr1"><span class="chp" style="--cs:${c[1]};--cd:${c[2]};--cc:${c[0]}"><b>${ic(done?"check":c[3])}</b>${done?"Your estimate":q.c}</span><span class="cnt">${done?`<b>${nAns()}</b> answers`:`Question <b>${n+1}</b> of ${Q.length}<em>${Q.length-n-1} left</em>`}</span></div><div class="seg">${Q.map((x,k)=>`<i class="${k===n&&!done?"c":""}" style="${k<n||(k===n&&!done)?"background:"+CH[x.c][0]:""}"></i>`).join("")}</div>`}
 function render(){const n=A.length,done=fin||n>=Q.length;let h="";
-  for(let i=0;i<n;i++)h+=say(Q[i].q(N()),Q[i].h||"")+`<div class="msg u"><div class="b ${A[i].v?"":"skip"}">${A[i].v?A[i].label:"Skipped"}</div></div>`;
-  h+=done?card():busy?dots:say(Q[n].q(N()),Q[n].h||"")+ctrl(Q[n]);
+  for(let i=0;i<n;i++)h+=say(Q[i].q(esc(N())),Q[i].h||"")+`<div class="msg u"><div class="b ${A[i].v?"":"skip"}">${A[i].v?esc(A[i].label):"Skipped"}</div></div>`;
+  h+=done?card():busy?dots:say(Q[n].q(esc(N())),Q[n].h||"")+ctrl(Q[n]);
   $("chat").innerHTML=h;prog();$("undo").disabled=!n;$("restart").disabled=!n;$("est").disabled=!nAns()||done;document.querySelector(".dock").style.display=done?"none":"";if(done)count();
   if(!done&&!busy&&Q[n].k==="name")setTimeout(()=>$("nmi")?.focus({preventScroll:true}),60);setTimeout(()=>$("end").scrollIntoView({behavior:"smooth",block:"end"}),30)}
 const OUT={Dropout:["door","linear-gradient(135deg,#E11D48,#9F1239)",n=>`${n}, you may be at risk of dropping out.`],Enrolled:["clock","linear-gradient(135deg,#B45309,#78350F)",n=>`${n}, you\u2019re likely to stay enrolled.`],Graduate:["cap","linear-gradient(135deg,#02903F,#064A27)",n=>`${n}, you\u2019re on track to graduate.`]};
 function card(){const e=ev(),p=post(e),t=p.indexOf(Math.max(...p)),c=CLS[t];if(!nAns())return say("No answers yet, so there is nothing to estimate.");
   const C=2*Math.PI*56,conf=c==="Graduate"?`<div class="cf">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37+8)%100}%;background:${["#fff","#9AF3C1","#FDE68A","#A5B4FC"][i%4]};animation-delay:${(i%7)*.45}s"></i>`).join("")}</div>`:"";
-  return `<div class="res"><div class="hero" style="--hg:${OUT[c][1]}">${conf}<div class="bring" style="--c:${C};--l:${C*p[t]}"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="12"/><circle class="pg" cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg><b>${num(p[t]*100,0)}%</b></div><div><div class="eb">Estimate for ${N()}</div><h2>${c}</h2><p>${OUT[c][2](N())}</p></div></div>
+  return `<div class="res"><div class="hero" style="--hg:${OUT[c][1]}">${conf}<div class="bring" style="--c:${C};--l:${C*p[t]}"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="#ffffff40" stroke-width="12"/><circle class="pg" cx="66" cy="66" r="56" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></svg><b>${num(p[t]*100,0)}%</b></div><div><div class="eb">Estimate for ${esc(N())}</div><h2>${c}</h2><p>${OUT[c][2](esc(N()))}</p></div></div>
   <div class="trio">${CLS.map((k,i)=>`<div class="oc ${i===t?"ld":""}" style="--c:${COL[k]};--k:${i}"><div class="ico">${ic(OUT[k][0])}</div><div class="pc">${num(p[i]*100,p[i]<.1?1:0)}%</div><div class="nm">${k}</div><div class="bar"><i style="width:${p[i]*100}%"></i></div></div>`).join("")}</div>
   <div class="acts2"><button class="ab" id="dt">${ic("list")}<span>Why</span></button><button class="ab" id="cp">${ic("copy")}<span>Copy</span></button><button class="ab pr" id="nw">${ic("restart")}<span>New student</span></button></div></div>`}
 function modal(){const e=ev(),p=post(e),t=p.indexOf(Math.max(...p)),c=CLS[t],cs=contrib(e,t),mx=Math.max(1.5,...cs.map(r=>Math.abs(r.x)));
