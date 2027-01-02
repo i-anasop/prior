@@ -232,6 +232,15 @@ Built with Python, scikit-learn, pgmpy, and plain HTML, CSS and JavaScript. Icon
 
 Ideas and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the build workflow and style notes.
 
+## Contributors
+
+<table>
+<tr>
+<td align="center" width="140"><a href="https://github.com/i-anasop"><img src="https://github.com/i-anasop.png?size=96" width="72" alt="i-anasop"><br><sub><b>@i-anasop</b></sub></a><br><sub>Model, app and site</sub></td>
+<td align="center" width="140"><a href="https://github.com/i-rehanop"><img src="https://github.com/i-rehanop.png?size=96" width="72" alt="i-rehanop"><br><sub><b>@i-rehanop</b></sub></a><br><sub>Input escaping fix (<a href="https://github.com/i-anasop/prior/pull/1">#1</a>)</sub></td>
+</tr>
+</table>
+
 ## License
 
 Code is released under the [MIT License](LICENSE). The dataset keeps its original CC BY 4.0 license.
